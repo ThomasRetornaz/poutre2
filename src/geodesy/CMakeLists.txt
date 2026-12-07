@@ -12,19 +12,21 @@ set(subdirsource ${PROJECT_SOURCE_DIR}/src/geodesy)
 set(PoutreGEOSRC_DETAILS
         ${subdirheader}/details/mreconstruct_t.hpp
         ${subdirheader}/details/leveling_t.hpp
+        ${subdirheader}/details/attribute_t.hpp
 )
 
 set(PoutreGEOSRC_PUBLICHEADERS
         ${subdirheader}/extrema.hpp
         ${subdirheader}/leveling.hpp
         ${subdirheader}/geodesy.hpp
-        ${subdirheader}/mreconstruct.hpp
+        ${subdirheader}/attribute.hpp
 )
 
 set(PoutreGEOSRC_CPP
         ${subdirsource}/extrema.cpp
         ${subdirsource}/leveling.cpp
         ${subdirsource}/mreconstruct.cpp
+        ${subdirsource}/attribute.cpp
 )
 
 source_group(details FILES ${PoutreGEOSRC_DETAILS})
@@ -33,7 +35,8 @@ source_group(header FILES ${PoutreGEOSRC_PUBLICHEADERS})
 
 set(PoutreGEOSRC ${PoutreGEOSRC_DETAILS}
         ${PoutreGEOSRC_CPP}
-        ${PoutreGEOSRC_PUBLICHEADERS})
+        ${PoutreGEOSRC_PUBLICHEADERS}
+        attribute.cpp)
 
 
 add_library(poutre_geodesy ${PoutreGEOSRC})

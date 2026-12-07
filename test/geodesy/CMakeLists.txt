@@ -12,6 +12,7 @@ set(PoutreGEOTestSRC
         ${subdirsource}/mreconstruct.cpp
         ${subdirsource}/extrema.cpp
         ${subdirsource}/leveling.cpp
+        ${subdirsource}/attribute.cpp
 )
 
 add_executable(poutre_geodesy_tests ${PoutreGEOTestSRC})
