@@ -67,7 +67,7 @@ template< typename T > void FillImageFromOIIOScalar(OIIO::ImageInput &input, pou
 template< typename T > void FillImageFromOIIOScalar(const std::string &path, poutre::details::image_t< T, 2 > &img)
 {
   fs::path const local_path(path);
-  if (!(fs::exists(local_path))) {
+  if (!fs::exists(local_path)) {
     POUTRE_RUNTIME_ERROR(
       (std::format("FillImageFromOIIOScalar: provided path {} doesn't exists", local_path.string())));
   }

@@ -77,30 +77,29 @@ public:
   static constexpr std::size_t rank = Rank;
   constexpr compound_type() : m_array{0} {}
 
-  // template<size_t R = Rank, typename = std::enable_if_t<R == 2>>
-  // constexpr explicit compound_type(value_type a) noexcept : m_array()
-  // {
-  //   m_array[0] = value_type(a);
-  // }
+  template< size_t R = Rank >
+  constexpr explicit compound_type(valuetype a0) POUTRE_NOEXCEPT
+    requires(R == 1) : m_array()
+  {
+    m_array[0] = value_type(a0);
+  }
 
-  // template<size_t R = Rank, typename = std::enable_if_t<R == 2>>
-  // constexpr explicit compound_type(value_type a0, value_type a1) noexcept : m_array()
-  // {
-  //   m_array[0] = value_type(a0);
-  //   m_array[1] = value_type(a1);
-  // }
+  template< size_t R = Rank >
+  constexpr explicit compound_type(valuetype a0, valuetype a1) POUTRE_NOEXCEPT
+    requires(R == 2) : m_array()
+  {
+    m_array[0] = value_type(a0);
+    m_array[1] = value_type(a1);
+  }
 
-  // template<size_t R = Rank, typename = std::enable_if_t<R == 3>>
-  // constexpr explicit compound_type(value_type a0, value_type a1, value_type a2) noexcept : m_array()
-  // {
-  //   static_assert(Rank == 3,
-  //     "static_array_base(value_type,value_type,value_"
-  //     "type) is only supported on static_array_base<T, "
-  //     "3>");
-  //   m_array[0] = a0;
-  //   m_array[1] = a1;
-  //   m_array[2] = a2;
-  // }
+  template< size_t R = Rank >
+  constexpr explicit compound_type(valuetype a0, valuetype a1, valuetype a2) POUTRE_NOEXCEPT
+    requires(R == 3) : m_array()
+  {
+    m_array[0] = a0;
+    m_array[1] = a1;
+    m_array[2] = a2;
+  }
 
   template< size_t R = Rank >
   constexpr explicit compound_type(valuetype a0, valuetype a1, valuetype a2, valuetype a3) POUTRE_NOEXCEPT
@@ -464,7 +463,7 @@ enum class CompOpType : std::uint8_t {
   CompOpSupEqual = 16,//! p1>=p2
   CompOpInf = 32,//! p1<p2
   CompOpInfEqual = 64,//! p1<=p2
-  CompOp_Max = 64// sync with the max value
+  CompOp_Max = 64,// sync with the max value
 };
 
 //! operator<< for CompOpType
@@ -484,7 +483,7 @@ enum class ArithOpType : std::uint8_t {
   ArithOpMul = 8,//! r=a0*a1
   ArithOpDiv = 16,//! r=a0/a1
   ArithOpMod = 32,//! r=a0%a1
-  ArithOp_Max = 32// sync with the max value
+  ArithOp_Max = 32,// sync with the max value
 };
 
 //! operator<< for ArithOpType
@@ -505,7 +504,7 @@ enum class AssignOpType : std::uint8_t {
   AssignOpDiv = 32,//! r/=a0
   AssignOpMod = 64,//! r%=a0
   AssignOpNegate = 128,//! r/=-a0
-  AssignOpType_Max =128// sync with the max value
+  AssignOpType_Max =128,// sync with the max value
 };
 
 //! operator<< for AssignOpType
@@ -539,7 +538,7 @@ enum class PType : std::uint8_t {
   PType_F32 = 32,//!< Floating-point pixel, single precision (float)
   PType_GrayINT64 = 64,//!< Int64 pixel, think about integrale image
   PType_D64 = 128,//!< Floating-point pixel, double precision (long double)
-  PixelType_Max = 128// keep sync with the max value
+  PixelType_Max = 128,// keep sync with the max value
 };
 
 using ScalarTypeVariant = std::variant< pUINT8, pINT32, pINT64, pFLOAT, pDOUBLE >;
@@ -632,7 +631,7 @@ enum class LabelType : uint8_t {
   Queued12 = 3,//! Pixel is being processes (3rd step)
   Done = 4,//! Pixel has been processed
   Watershed = 8,//! Pixel belong to ws line
-  Outside = 9//! Pixel is outside the view
+  Outside = 9,//! Pixel is outside the view
 };
 
 //! operator<< for LabelType

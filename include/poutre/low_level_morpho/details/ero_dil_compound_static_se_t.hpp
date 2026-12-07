@@ -171,7 +171,7 @@ void t_Dilate(const poutre::details::image_t< TIn, Rank > &i_img,
   AssertAsTypesCompatible(i_img, o_img, "t_Dilate incompatible types");
   AssertImagesAreDifferent(i_img, o_img, "t_Dilate output must be != than input images");
   if constexpr (Rank == 2) {
-    switch (compound_nl) {
+    switch (compound_nl) { // NOLINT
     case poutre::se::Compound_NL_SE::Octagon: {
       return t_DilateOctagon(i_img, size, o_img);
     }
@@ -181,7 +181,7 @@ void t_Dilate(const poutre::details::image_t< TIn, Rank > &i_img,
     }
   }
   if constexpr (Rank == 3) {
-    switch (compound_nl) {
+    switch (compound_nl) { // NOLINT
     case poutre::se::Compound_NL_SE::Rhombicuboctahedron: {
       return t_DilateRhombicuboctahedron(i_img, size, o_img);
     }
@@ -203,7 +203,7 @@ void t_Erode(const poutre::details::image_t< TIn, Rank > &i_img,
   AssertAsTypesCompatible(i_img, o_img, "t_Erode incompatible types");
   AssertImagesAreDifferent(i_img, o_img, "t_Erode output must be != than input images");
   if constexpr (Rank == 2) {
-    switch (compound_nl) {
+    switch (compound_nl) {// NOLINT
     case poutre::se::Compound_NL_SE::Octagon: {
       return t_ErodeOctagon(i_img, size, o_img);
     }
@@ -213,7 +213,7 @@ void t_Erode(const poutre::details::image_t< TIn, Rank > &i_img,
     }
   }
   if constexpr (Rank == 3) {
-    switch (compound_nl) {
+    switch (compound_nl) {// NOLINT
     case poutre::se::Compound_NL_SE::Rhombicuboctahedron: {
       return t_ErodeRhombicuboctahedron(i_img, size, o_img);
     }

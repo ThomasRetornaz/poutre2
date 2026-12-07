@@ -956,7 +956,7 @@ void t_Dilate(const ViewIn< const TIn, Rank > &i_vin,
   using BinOp = BinOpSup< TIn, TOut >;
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) { // NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       t_ErodeDilateDispatcher< poutre::se::Common_NL_SE::SESegmentX1D, TIn, TOut, Rank, ViewIn, ViewOut, BinOp >
         dispatcher;
@@ -1061,7 +1061,7 @@ void t_Erode(const ViewIn< const TIn, Rank > &i_vin,
   POUTRE_CHECK(i_vin.size() == o_vout.size(), "Incompatible views size");
   using BinOp = BinOpInf< TIn, TOut >;
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) {// NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       t_ErodeDilateDispatcher< poutre::se::Common_NL_SE::SESegmentX1D, TIn, TOut, Rank, ViewIn, ViewOut, BinOp >
         dispatcher;

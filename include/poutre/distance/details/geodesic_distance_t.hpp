@@ -128,7 +128,7 @@ void t_geodesic_distanceDispatch(const ViewMarker< const Tmarker, Rank > &i_vmar
   POUTRE_CHECK(i_vmask.size() == o_vout.size(), "t_geodesic_distanceDispatch Incompatible views size");
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) {  // NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       // FIXME RLE must be far faster
       t_GeodesicDistanceViewDispatcher< se::Common_NL_SE::SESegmentX1D,

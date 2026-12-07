@@ -39,7 +39,7 @@ struct CopyOpDispatcher
     {
       auto beg1 = begin(vInbound);
       auto end1 = end(vInbound);
-      for (; beg1 != end1; ++beg1) { o_vout[*beg1] = static_cast<T2>((i_vin[*beg1])); }
+      for (; beg1 != end1; ++beg1) { o_vout[*beg1] = static_cast<T2>(i_vin[*beg1]); }
       // TODO stride==1 in least significant dimension
     } else// default two idx
     {

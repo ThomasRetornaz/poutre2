@@ -45,9 +45,9 @@ U *transform(const T *__restrict first, const T *__restrict last, U *__restrict 
   const auto simd_size = TypeTraits< T >::simd_loop_step;
   const auto size = std::distance(first, last);
   // note enforce that input is aligned when we start the main simd loop
-  const auto range = simd::t_SIMDInputRange(first, last);
-  const auto size_prologue_loop = range.first;
-  const auto size_simd_loop = range.second;
+  const auto [rfirst,rsecond] = simd::t_SIMDInputRange(first, last);
+  const auto size_prologue_loop = rfirst;
+  const auto size_simd_loop = rsecond;
 
   // std::cout<<std::endl<<"SIMD TRANSFORM UNARY"<<std::endl<<"size_prologue_loop: "<<size_prologue_loop<< " "
   // <<"size_simd_loop: "<<size_simd_loop<< " "<< "simd_step_size "<<simd_size<<std::endl;
@@ -109,9 +109,9 @@ U *transform(T1 const *__restrict first1,
   // Define loop counter
   const auto simd_size = TypeTraits< T1 >::simd_loop_step;
   const auto size = std::distance(first1, last1);
-  const auto range = simd::t_SIMDInputRange(first1, last1);
-  const auto size_prologue_loop = range.first;
-  const auto size_simd_loop = range.second;
+  const auto [rfirst,rsecond] = simd::t_SIMDInputRange(first1, last1);
+  const auto size_prologue_loop = rfirst;
+  const auto size_simd_loop = rsecond;
 
   size_t i = 0;
 
@@ -183,9 +183,9 @@ U *transform(T1 const *__restrict first1,
   // Define loop counter
   const auto simd_size = TypeTraits< T1 >::simd_loop_step;
   const auto size = std::distance(first1, last1);
-  const auto range = simd::t_SIMDInputRange(first1, last1);
-  const auto size_prologue_loop = range.first;
-  const auto size_simd_loop = range.second;
+  const auto [rfirst, rsecond] = simd::t_SIMDInputRange(first1, last1);
+  const auto size_prologue_loop = rfirst;
+  const auto size_simd_loop = rsecond;
 
   size_t i = 0;
 
@@ -265,9 +265,9 @@ U *transform(T1 const *__restrict first1,
   // Define loop counter
   const auto simd_size = TypeTraits< T1 >::simd_loop_step;
   const auto size = std::distance(first1, last1);
-  const auto range = simd::t_SIMDInputRange(first1, last1);
-  const auto size_prologue_loop = range.first;
-  const auto size_simd_loop = range.second;
+  const auto [rfirst, rsecond] = simd::t_SIMDInputRange(first1, last1);
+  const auto size_prologue_loop = rfirst;
+  const auto size_simd_loop = rsecond;
 
   size_t i = 0;
 

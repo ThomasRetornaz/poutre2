@@ -16,7 +16,7 @@
 #include <string>
 #include <vector>
 
-using json = nlohmann::json;
+using json = nlohmann::json; // NOLINT
 
 struct TestClassA
 {
@@ -34,7 +34,7 @@ void to_json(json& jso, const TestClassA& test) {
     {"double",test.m_fTestFloat},
     {"string",test.m_TestString},
     {"bool", test.m_bTestBool},
-    {"array", test.m_array} };
+    {"array", test.m_array}, };
 }
 
   void from_json(const json& jvalue, TestClassA& test) {

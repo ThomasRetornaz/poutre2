@@ -435,7 +435,7 @@ void t_ReconstructionDispatch(poutre::geo::reconstruction_type rect_type,
   ;
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) { // NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       //<poutre::se::Common_NL_SE::SESegmentX1D, Tmarker,Tmask,Tout, Rank, ViewMarker,ViewMask, ViewOut> dispatcher;
       t_ReconstructionDispatchRectType< poutre::se::Common_NL_SE::SESegmentX1D >(rect_type, i_vmarker, i_vmask, o_vout);

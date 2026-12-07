@@ -36,9 +36,7 @@ public:
     info,
     warn,
     err,
-    critical
-    /* off ,
-     n_levels*/
+    critical,
   };
 
   // Meyers Singleton: Guarantees thread-safe initialization on first use (C++11+)

@@ -203,8 +203,8 @@ template< typename Tref,
           template< typename, ptrdiff_t > class ViewRef,
           template< typename, ptrdiff_t > class ViewMarker,
           template< typename, ptrdiff_t > class ViewOut >
-void t_low_levelingDispatch(const ViewRef< const Tmarker, Rank > &i_vref,
-                            const ViewMarker< const Tref, Rank > &i_vmarker,
+void t_low_levelingDispatch(const ViewRef< const Tref, Rank > &i_vref,
+                            const ViewMarker< const Tmarker, Rank > &i_vmarker,
                             const poutre::se::Common_NL_SE nl_static,
                             ViewOut< Tout, Rank > &o_vout)
 {
@@ -213,7 +213,7 @@ void t_low_levelingDispatch(const ViewRef< const Tmarker, Rank > &i_vref,
   ;
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) {// NOLINT
     case se::Common_NL_SE::SESegmentX1D: {
       t_low_levelingHelper< poutre::se::Common_NL_SE::SESegmentX1D,
                             Tref,
@@ -322,8 +322,8 @@ template< typename Tref,
           template< typename, ptrdiff_t > class ViewRef,
           template< typename, ptrdiff_t > class ViewMarker,
           template< typename, ptrdiff_t > class ViewOut >
-void t_high_levelingDispatch(const ViewRef< const Tmarker, Rank > &i_vref,
-                             const ViewMarker< const Tref, Rank > &i_vmarker,
+void t_high_levelingDispatch(const ViewRef< const Tref, Rank > &i_vref,
+                             const ViewMarker< const Tmarker, Rank > &i_vmarker,
                              const poutre::se::Common_NL_SE nl_static,
                              ViewOut< Tout, Rank > &o_vout)
 {
@@ -332,7 +332,7 @@ void t_high_levelingDispatch(const ViewRef< const Tmarker, Rank > &i_vref,
   ;
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) {// NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       t_high_levelingHelper< poutre::se::Common_NL_SE::SESegmentX1D,
                              Tref,

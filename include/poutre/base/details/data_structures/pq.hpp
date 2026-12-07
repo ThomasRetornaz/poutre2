@@ -100,7 +100,7 @@ class PriorityQueue : public std::priority_queue<std::pair<key, value>, Containe
 public:
   using base = std::priority_queue<std::pair<key, value>, Container, order>;
 
-  explicit PriorityQueue(size_t SizeReserve = 0) : base() { (this->c).reserve(SizeReserve); }
+  explicit PriorityQueue(size_t SizeReserve = 0) : base() { this->c.reserve(SizeReserve); }
 
   // see this later
   PriorityQueue(const PriorityQueue &rhs) = delete;
@@ -135,7 +135,7 @@ class PriorityQueueStable : public stable_priority_queue<std::pair<key, value>, 
 public:
   using base = stable_priority_queue<std::pair<key, value>, container, order>;
 
-  explicit PriorityQueueStable(size_t SizeReserve = 0) : base() { (this->c).reserve(SizeReserve); }
+  explicit PriorityQueueStable(size_t SizeReserve = 0) : base() { this->c.reserve(SizeReserve); }
 
   // see this later
   PriorityQueueStable(const PriorityQueueStable &rhs) = delete;

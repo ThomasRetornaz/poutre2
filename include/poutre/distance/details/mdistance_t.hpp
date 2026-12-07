@@ -128,7 +128,7 @@ void t_mdistanceDispatch(const ViewIn< const Tin, Rank > &i_vin,
   POUTRE_CHECK(i_vin.size() == o_vout.size(), "t_mdistanceDispatch Incompatible views size");
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) {// NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       // FIXME RLE must be far faster
       t_MDistanceViewDispatcher< poutre::se::Common_NL_SE::SESegmentX1D, Tin, Tout, Rank, ViewIn, ViewOut > oper;
