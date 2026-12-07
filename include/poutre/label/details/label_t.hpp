@@ -103,12 +103,35 @@ template< typename IdxT = std::size_t > struct disjoint_min_sets
     return new_vertex;
   }
 
+  // IndexType find_root(const IndexType vertex) noexcept
+  // {
+  //   IndexType parent = parents[vertex];
+  //   if (parents[parent] != parent) {
+  //     parents[vertex] = parent = find_root(parent);
+  //   }
+  //   return parent;
+  // }
+
+  // Iterative Find with Path Compression
+  // Guaranteed O(1) stack space, avoiding stack overflow on big data
   IndexType find_root(const IndexType vertex) noexcept
   {
-    IndexType parent = parents[vertex];
-    if (parents[parent] != parent) {
-      parents[vertex] = parent = find_root(parent);
+    IndexType parent = vertex;
+  
+    // Step 1: Find the actual root of the set
+    while (parent != parents[parent]) {
+      parent = parents[parent];
     }
+
+    // Step 2: Iterative Path Compression
+    // Update all nodes along the path to point directly to the root
+    IndexType curr = vertex;
+    while (curr != parent) {
+      IndexType next = parents[curr];
+      parents[curr] = parent;
+      curr = next;
+    }
+
     return parent;
   }
 
@@ -308,7 +331,7 @@ size_t t_label_binaryDispatch(const ViewIn< const Tin, Rank > &i_vin,
   POUTRE_CHECK(i_vin.size() == o_vout.size(), "t_label_binaryDispatch Incompatible views size");
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) { // NOLINT
     case se::Common_NL_SE::SESegmentX1D: {
       t_label_binaryHelper< se::Common_NL_SE::SESegmentX1D, Tin, Tout, Rank, ViewIn, ViewOut > oper;
       return oper(i_vin, o_vout);
@@ -399,7 +422,7 @@ size_t t_label_flat_zonesDispatch(const ViewIn< const Tin, Rank > &i_vin,
   POUTRE_CHECK(i_vin.size() == o_vout.size(), "t_label_flat_zonesDispatch Incompatible views size");
 
   if constexpr (Rank == 1) {
-    switch (nl_static) {
+    switch (nl_static) { // NOLINT
     case poutre::se::Common_NL_SE::SESegmentX1D: {
       t_label_flat_zones_Helper< poutre::se::Common_NL_SE::SESegmentX1D, Tin, Tout, Rank, ViewIn, ViewOut > oper;
       return oper(i_vin, o_vout);
