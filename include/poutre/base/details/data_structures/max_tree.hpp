@@ -114,7 +114,7 @@ private:
     std::ranges::fill(m_parent, -1);
 
     m_sorted_indices.resize(numpixels);
-    std::ranges::iota(m_sorted_indices, 0);
+    std::iota(m_sorted_indices.begin(),m_sorted_indices.end(), 0); // NOLINT
 
     // Sort indices based on pixel values in descending order
     // FIXME provide counting sort for integer types for better performance
