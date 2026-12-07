@@ -24,7 +24,7 @@ void init_se_interface(nb::module_ &);
 
 void init_llm_ero_dil(nb::module_ &);
 
-void init_geodesy(nb::module_ &);
+void init_connected_filter(nb::module_ &);
 
 void init_label(nb::module_ &);
 
@@ -43,7 +43,7 @@ NB_MODULE(pypoutre, mod)
   init_se_types(mod);
   init_se_interface(mod);
   init_llm_ero_dil(mod);
-  init_geodesy(mod);
+  init_connected_filter(mod);
   init_label(mod);
   init_distance(mod);
 }

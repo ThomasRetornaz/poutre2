@@ -10,10 +10,11 @@
 #include <poutre/connected_filter/extrema.hpp>
 #include <poutre/connected_filter/leveling.hpp>
 #include <poutre/connected_filter/mreconstruct.hpp>
+#include <poutre/connected_filter/attribute.hpp>
 
 namespace nb = nanobind;
 
-void init_geodesy(nb::module_ &mod)
+void init_connected_filter(nb::module_ &mod)
 {
   nb::enum_<poutre::cf::reconstruction_type>(mod, "RecType")
     .value("dilate", poutre::cf::reconstruction_type::dilate)
@@ -30,6 +31,8 @@ void init_geodesy(nb::module_ &mod)
   mod.def("high_leveling", &poutre::cf::high_leveling);
   mod.def("low_leveling", &poutre::cf::low_leveling);
   mod.def("leveling", &poutre::cf::leveling);
+
+  mod.def("area_opening", &poutre::cf::area_opening);
 }
 
 // NOLINTEND
