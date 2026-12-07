@@ -13,11 +13,11 @@
 #include <poutre/base/config.hpp>
 
 #ifdef POUTRE_DYNAMIC// defined if POUTRE is compiled as a DLL
-#ifdef poutre_geodesy_EXPORTS// defined if we are building the POUTRE DLL (instead of using it)
+#ifdef poutre_connected_filter_EXPORTS// defined if we are building the POUTRE DLL (instead of using it)
 #define CF_API MODULE_EXPORT
 #else
 #define CF_API MODULE_IMPORT
-#endif// poutre_geodesy_EXPORTS
+#endif// poutre_connected_filter_EXPORTS
 #define CF_LOCAL MODULE_LOCAL
 #else// POUTRE_DLL is not defined: this means POUTRE is a static lib.
 #define CF_API
