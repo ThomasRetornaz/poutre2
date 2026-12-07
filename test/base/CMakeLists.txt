@@ -20,6 +20,7 @@ set(PoutreBaseTestSRC
         ${subdirsource}/types.cpp
         ${subdirsource}/pq.cpp
         ${subdirsource}/tufa.cpp
+        ${subdirsource}/maxtree.cpp
 )
 
 add_executable(poutre_base_tests ${PoutreBaseTestSRC})
