@@ -52,31 +52,16 @@ TEST_CASE("bound iterator", "[iterator_view]")
 
     for( size_t idx=0; beg1 != end1 && (idx < expected.size()); ++beg1, ++idx ) {
       // retrieve offset from coord
-      auto current_offset = poutre::details::av::get_offset_from_coord_uniform_stride<2>::op(bnd,*beg1);
+      auto current_offset = poutre::details::av::get_offset_from_coord<2>::op(stride,*beg1);
       REQUIRE(std::cmp_equal(current_offset,idx));
       auto curr_val = view1[*beg1];
       REQUIRE(curr_val==expected[idx]);
       // retrieve coord
       poutre::details::av::index<2> retrieve_idx = {0,0};
-      poutre::details::av::get_coord_from_offset_uniform_stride<2>::op(bnd, current_offset, retrieve_idx);
+      poutre::details::av::get_coord_from_offset<2>::op(stride, current_offset, retrieve_idx);
       REQUIRE((*beg1)[0]==retrieve_idx[0]);
       REQUIRE((*beg1)[1]==retrieve_idx[1]);
     }
-  }
-  auto beg1 = begin(bnd);
-  auto end1 = end(bnd);
-
-  for( size_t idx=0; beg1 != end1 && (idx < expected.size()); ++beg1, ++idx ) {
-    // retrieve offset from coord
-    auto current_offset = poutre::details::av::get_offset_from_coord<2>::op(*beg1, stride);
-    REQUIRE(std::cmp_equal(current_offset,idx));
-    auto curr_val = view1[*beg1];
-    REQUIRE(curr_val==expected[idx]);
-    // retrieve coord
-    // poutre::details::av::index<2> retrieve_idx = {0,0};
-    // poutre::details::av::get_coord_from_offset<2>::op(bnd, current_offset, retrieve_idx);
-    // REQUIRE((*beg1)[0]==retrieve_idx[0]);
-    // REQUIRE((*beg1)[1]==retrieve_idx[1]);
   }
 }
 
