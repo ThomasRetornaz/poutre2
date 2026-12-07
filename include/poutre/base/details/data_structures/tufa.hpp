@@ -35,21 +35,24 @@ public:
 
   // Iterative Find with Path Compression
   // Guaranteed O(1) stack space, avoiding stack overflow on big data
-  std::size_t find(std::size_t i) noexcept
+  std::ptrdiff_t find(std::ptrdiff_t i) noexcept
   {
-    std::size_t root = i;
+    // if (parent[i] == i) return i;
+    // return parent[i] = find(parent[i]);
+
+    std::ptrdiff_t root = i;
 
     // Step 1: Find the actual root of the set
-    while (root != parent[root]) {
-      root = parent[root];
+    while (root != parent[static_cast<std::size_t>(root)]) {
+      root = parent[static_cast<std::size_t>(root)];
     }
 
     // Step 2: Iterative Path Compression
     // Update all nodes along the path to point directly to the root
-    std::size_t curr = i;
+    std::ptrdiff_t curr = i;
     while (curr != root) {
-      std::size_t next = parent[curr];
-      parent[curr] = root;
+      std::ptrdiff_t next = parent[static_cast<std::size_t>(curr)];
+      parent[static_cast<std::size_t>(curr)] = root;
       curr = next;
     }
 
@@ -58,31 +61,30 @@ public:
 
   // Union by Rank
   // Attaches the shallower tree under the deeper tree to keep the structure flat
-  bool unite(std::size_t i, std::size_t j) noexcept
-  {
-    std::size_t root_i = find(i);
-    std::size_t root_j = find(j);
+    std::ptrdiff_t union_sets(std::ptrdiff_t i, std::ptrdiff_t j) noexcept
+    {
+        std::ptrdiff_t root_i = find(i);
+        std::ptrdiff_t root_j = find(j);
 
-    // They are already in the same set
-    if (root_i == root_j) {
-      return false;
+        if (root_i != root_j) {
+            if (rank[static_cast<std::size_t>(root_i)] < rank[static_cast<std::size_t>(root_j)]) {
+                parent[static_cast<std::size_t>(root_i)] = root_j;
+                return root_j;
+            } else if (rank[static_cast<std::size_t>(root_i)] > rank[static_cast<std::size_t>(root_j)]) {
+                parent[static_cast<std::size_t>(root_j)] = root_i;
+                return root_i;
+            } else {
+                parent[static_cast<std::size_t>(root_j)] = root_i;
+                rank[static_cast<std::size_t>(root_i)]++;
+                return root_i;
+            }
+        }
+        return root_i;
     }
-
-    // Union by Rank optimization
-    if (rank[root_i] < rank[root_j]) {
-      parent[root_i] = root_j;
-    } else if (rank[root_i] > rank[root_j]) {
-      parent[root_j] = root_i;
-    } else {
-      parent[root_j] = root_i;
-      rank[root_i]++;
-    }
-    return true;
-  }
 
 private:
-  std::vector< std::size_t > parent;
-  std::vector< std::size_t > rank;
+  std::vector< std::ptrdiff_t > parent;
+  std::vector< std::ptrdiff_t> rank;
 };
 // NOLINTEND
 //! @} doxygroup: union_find_group

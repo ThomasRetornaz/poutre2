@@ -19,10 +19,10 @@ TEST_CASE("basic", "[tufa]") {
     REQUIRE(tufa.find(3) == 3);
     REQUIRE(tufa.find(4) == 4);
 
-    REQUIRE(tufa.unite(1, 2) == true);
+    REQUIRE(tufa.union_sets(1, 2) == 1);
     REQUIRE(tufa.find(1) == tufa.find(2));
-    REQUIRE(tufa.unite(3, 4) == true);
+    REQUIRE(tufa.union_sets(3, 4) == 3);
     REQUIRE(tufa.find(3) == tufa.find(4));
-    REQUIRE(tufa.unite(2, 3) == true);
+    REQUIRE(tufa.union_sets(2, 3) == 1);
     REQUIRE(tufa.find(1) == tufa.find(4));  
 }
