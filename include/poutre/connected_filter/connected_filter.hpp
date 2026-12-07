@@ -7,32 +7,32 @@
  ****************************************************************************/
 
 
-#ifndef INCLUDE_POUTRE_GEODESY_GEODESY
-#define INCLUDE_POUTRE_GEODESY_GEODESY
+#ifndef INCLUDE_POUTRE_CONNECTED_FILTER_CONNECTED_FILTER_HPP
+#define INCLUDE_POUTRE_CONNECTED_FILTER_CONNECTED_FILTER_HPP
 
 #include <poutre/base/config.hpp>
 
 #ifdef POUTRE_DYNAMIC// defined if POUTRE is compiled as a DLL
 #ifdef poutre_geodesy_EXPORTS// defined if we are building the POUTRE DLL (instead of using it)
-#define GEO_API MODULE_EXPORT
+#define CF_API MODULE_EXPORT
 #else
-#define GEO_API MODULE_IMPORT
+#define CF_API MODULE_IMPORT
 #endif// poutre_geodesy_EXPORTS
-#define GEO_LOCAL MODULE_LOCAL
+#define CF_LOCAL MODULE_LOCAL
 #else// POUTRE_DLL is not defined: this means POUTRE is a static lib.
-#define GEO_API
-#define GEO_LOCAL
+#define CF_API
+#define CF_LOCAL
 #endif// POUTRE_DYNAMIC
 
-namespace poutre::geo {
+namespace poutre::cf {
 /**
- * @addtogroup poutre_geodesy_group Geodesic operators
+ * @addtogroup poutre_connected_filter_group Connected filters
  * @ingroup image_processing_group
  *@{
  */
 
-//! @} doxygroup: poutre_geodesy_group
-}// namespace poutre::geo
+//! @} doxygroup: poutre_connected_filter_group
+}// namespace poutre::cf
 
 
-#endif /* INCLUDE_POUTRE_GEODESY_GEODESY */
+#endif /* INCLUDE_POUTRE_CONNECTED_FILTER_CONNECTED_FILTER_HPP */

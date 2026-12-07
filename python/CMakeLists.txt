@@ -58,7 +58,7 @@ nanobind_add_module(
         structuring_element/se_types.cpp
         structuring_element/se_interface.cpp
         low_level_morpho/ero_dil.cpp
-        geodesy/geodesy.cpp
+        connected_filter/connected_filter.cpp
         label/label.cpp
         distance/distance.cpp
 )
@@ -72,7 +72,7 @@ target_link_libraries(
         PRIVATE poutre_pixel_processing::poutre_pixel_processing
         PRIVATE poutre_structuring_element::poutre_structuring_element
         PRIVATE poutre_low_level_morpho::poutre_low_level_morpho
-        PRIVATE poutre_geodesy::poutre_geodesy
+        PRIVATE poutre_connected_filter::poutre_connected_filter
         PRIVATE poutre_label::poutre_label
         PRIVATE poutre_distance::poutre_distance
 )

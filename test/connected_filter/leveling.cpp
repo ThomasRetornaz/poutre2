@@ -5,7 +5,7 @@
  *                                                                          *
  * The full license is in the file LICENSE, distributed with this software. *
  ****************************************************************************/
-#include "poutre/geodesy/leveling.hpp"
+#include "poutre/connected_filter/leveling.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
@@ -18,7 +18,7 @@
 #include <memory>
 #include <string>
 
-TEST_CASE("low_leveling 2D SESquare2D", "[geodesy]")
+TEST_CASE("low_leveling 2D SESquare2D", "[connected_filter]")
 {
   const auto img_ref = poutre::ImageFromString(
     "Scalar GINT64 2 3 3 \
@@ -35,7 +35,7 @@ TEST_CASE("low_leveling 2D SESquare2D", "[geodesy]")
 
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::low_leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESquare2D,*img_out);
+  poutre::cf::low_leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESquare2D,*img_out);
 
   const std::string expected =
     "Scalar GINT64 2 3 3 \
@@ -46,7 +46,7 @@ TEST_CASE("low_leveling 2D SESquare2D", "[geodesy]")
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
 
-TEST_CASE("high_leveling 2D SESquare2D", "[geodesy]")
+TEST_CASE("high_leveling 2D SESquare2D", "[connected_filter]")
 {
   const auto img_ref = poutre::ImageFromString(
     "Scalar GINT64 2 3 3 \
@@ -63,7 +63,7 @@ TEST_CASE("high_leveling 2D SESquare2D", "[geodesy]")
 
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::high_leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESquare2D,*img_out);
+  poutre::cf::high_leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESquare2D,*img_out);
 
   const std::string expected =
     "Scalar GINT64 2 3 3 \
@@ -74,7 +74,7 @@ TEST_CASE("high_leveling 2D SESquare2D", "[geodesy]")
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
 
-TEST_CASE("leveling 1D", "[geodesy]")
+TEST_CASE("leveling 1D", "[connected_filter]")
 {
   {
     const auto img_ref = poutre::ImageFromString(
@@ -86,7 +86,7 @@ TEST_CASE("leveling 1D", "[geodesy]")
 
     REQUIRE(img_out.get() != nullptr);
 
-    poutre::geo::leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESegmentX1D,*img_out);
+    poutre::cf::leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESegmentX1D,*img_out);
 
     const std::string expected = "Scalar GUINT8 1 14 1 1 1 1 4 4 4 4 4 0 0 0 0 0";
     const auto img_str = poutre::ImageToString(*img_out);
@@ -102,7 +102,7 @@ TEST_CASE("leveling 1D", "[geodesy]")
 
     REQUIRE(img_out.get() != nullptr);
 
-    poutre::geo::leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESegmentX1D,*img_out);
+    poutre::cf::leveling(*img_ref, *img_marker ,poutre::se::Common_NL_SE::SESegmentX1D,*img_out);
 
     const std::string expected = "Scalar GUINT8 1 8 2 2 2 2 4 4 4 4";
     const auto img_str = poutre::ImageToString(*img_out);

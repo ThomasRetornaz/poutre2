@@ -17,8 +17,11 @@
 #include <poutre/structuring_element/details/neighbor_list_static_se_t.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
-namespace poutre::geo::details {
-
+namespace poutre::cf::details {
+/**
+ * @addtogroup poutre_connected_filter_group
+ *@{
+ */
 template < poutre::se::Common_NL_SE nl_static,
           typename Tinout,
           ptrdiff_t Rank,
@@ -147,6 +150,6 @@ void t_area_opening(const poutre::details::image_t< Tref, Rank > &i_ref,
   return t_area_openingDispatch(viewRef, nl_static, lambda_threshold, viewOut);
 }
 }
-//! @} doxygroup: poutre_geo_group
+//! @} doxygroup: poutre_connected_filter_group
 
 #endif// POUTRE2_ATTRIBUTE_T_HPP

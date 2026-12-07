@@ -10,8 +10,8 @@
 #include <filesystem>
 #include <poutre/base/config.hpp>
 #include <poutre/base/image_interface.hpp>
-#include <poutre/geodesy/extrema.hpp>
-#include <poutre/geodesy/leveling.hpp>
+#include <poutre/connected_filter/extrema.hpp>
+#include <poutre/connected_filter/leveling.hpp>
 #include <poutre/io/loader.hpp>
 #include <poutre/pixel_processing/arith.hpp>
 #include <poutre/pixel_processing/copy_convert.hpp>
@@ -50,7 +50,7 @@ BENCHMARK_DEFINE_F(FixtureDynOpen, dyn_open)(benchmark::State &state)
 {
   for (auto _ : state) {
     constexpr auto constant = static_cast<poutre::pUINT8>(10);
-    poutre::geo::dynamic_pseudo_opening(*m_img, constant, poutre::se::Common_NL_SE::SESquare2D, *m_out);
+    poutre::cf::dynamic_pseudo_opening(*m_img, constant, poutre::se::Common_NL_SE::SESquare2D, *m_out);
   }
 }
 BENCHMARK_REGISTER_F(FixtureDynOpen, dyn_open)->Unit(benchmark::kMicrosecond);
@@ -89,7 +89,7 @@ BENCHMARK_DEFINE_F(FixtureLeveling, leveling)(benchmark::State &state)
   for (auto _ : state) {
     constexpr auto constant = static_cast<poutre::pUINT8>(10);
     poutre::ArithSaturatedSubConstant(*m_img, constant, *m_marker);
-    poutre::geo::leveling(*m_img, *m_marker, poutre::se::Common_NL_SE::SESquare2D, *m_out);
+    poutre::cf::leveling(*m_img, *m_marker, poutre::se::Common_NL_SE::SESquare2D, *m_out);
   }
 }
 BENCHMARK_REGISTER_F(FixtureLeveling, leveling)->Unit(benchmark::kMicrosecond);

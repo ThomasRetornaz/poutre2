@@ -30,7 +30,7 @@ add_subdirectory(pixel_processing)
 add_subdirectory(structuring_element)
 add_subdirectory(low_level_morpho)
 add_subdirectory(io)
-add_subdirectory(geodesy)
+add_subdirectory(connected_filter)
 add_subdirectory(label)
 add_subdirectory(distance)
 

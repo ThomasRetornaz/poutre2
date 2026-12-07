@@ -12,8 +12,8 @@
 #include <poutre/base/trace.hpp>
 #include <poutre/base/types.hpp>
 #include <poutre/base/types_traits.hpp>
-#include <poutre/geodesy/details/leveling_t.hpp>
-#include <poutre/geodesy/leveling.hpp>
+#include <poutre/connected_filter/details/leveling_t.hpp>
+#include <poutre/connected_filter/leveling.hpp>
 #include <poutre/pixel_processing/copy_convert.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
@@ -40,7 +40,7 @@ void lowLevelingImageDispatch(const poutre::IInterface &i_ref,// NOLINT
     POUTRE_RUNTIME_ERROR("lowLevelingImageDispatch o_img downcast fail");
   }
 
-  poutre::geo::details::t_low_leveling(*imgref_t, *imgmarker_t, nl_static, *imgout_t);
+  poutre::cf::details::t_low_leveling(*imgref_t, *imgmarker_t, nl_static, *imgout_t);
 }
 
 template< std::ptrdiff_t NumDims, poutre::PType P >
@@ -65,11 +65,11 @@ void highLevelingImageDispatch(const poutre::IInterface &i_ref,// NOLINT
     POUTRE_RUNTIME_ERROR("highLevelingImageDispatch o_img downcast fail");
   }
 
-  poutre::geo::details::t_high_leveling(*imgref_t, *imgmarker_t, nl_static, *imgout_t);
+  poutre::cf::details::t_high_leveling(*imgref_t, *imgmarker_t, nl_static, *imgout_t);
 }
 }// namespace
 
-namespace poutre::geo {
+namespace poutre::cf {
 void low_leveling(const IInterface &i_ref, const IInterface &i_marker, se::Common_NL_SE nl_static, IInterface &o_img)
 {
   POUTRE_ENTERING("low_leveling");
@@ -242,4 +242,4 @@ void leveling(const IInterface &i_ref, const IInterface &i_marker, se::Common_NL
   low_leveling(*img_tmp, i_marker, nl_static, o_img);
 }
 
-}// namespace poutre::geo
+}// namespace poutre::cf

@@ -13,13 +13,13 @@
 #include <poutre/base/trace.hpp>
 #include <poutre/base/types.hpp>
 #include <poutre/base/types_traits.hpp>
-#include <poutre/geodesy/details/mreconstruct_t.hpp>
-#include <poutre/geodesy/mreconstruct.hpp>
+#include <poutre/connected_filter/details/mreconstruct_t.hpp>
+#include <poutre/connected_filter/mreconstruct.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
 namespace {
 template< std::ptrdiff_t NumDims, poutre::PType P >
-void ReconstructionImageDispatch(poutre::geo::reconstruction_type rect_type,
+void ReconstructionImageDispatch(poutre::cf::reconstruction_type rect_type,
                                  const poutre::IInterface &i_marker,// NOLINT
                                  const poutre::IInterface &i_mask,// NOLINT
                                  poutre::se::Common_NL_SE nl_static,
@@ -41,11 +41,11 @@ void ReconstructionImageDispatch(poutre::geo::reconstruction_type rect_type,
     POUTRE_RUNTIME_ERROR("ErodeImageDispatch o_img downcast fail");
   }
 
-  poutre::geo::details::t_Reconstruct(rect_type, *imgmarker_t, *imgmask_t, nl_static, *imgout_t);
+  poutre::cf::details::t_Reconstruct(rect_type, *imgmarker_t, *imgmask_t, nl_static, *imgout_t);
 }
 }// namespace
 
-namespace poutre::geo {
+namespace poutre::cf {
 void Reconstruction(reconstruction_type rect_type,
                     const IInterface &i_marker,
                     const IInterface &i_mask,
@@ -131,4 +131,4 @@ void Reconstruction(reconstruction_type rect_type,
   }
   }
 }
-}// namespace poutre::geo
+}// namespace poutre::cf

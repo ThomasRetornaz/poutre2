@@ -5,25 +5,25 @@
 #                                                                          #
 # The full license is in the file LICENSE, distributed with this software. #
 ############################################################################
-set(subdirsource ${PROJECT_SOURCE_DIR}/geodesy)
+set(subdirsource ${PROJECT_SOURCE_DIR}/connected_filter)
 include_directories(${PROJECT_SOURCE_DIR}/include/poutre)
 
 include_directories(${GOOGLE_BENCHMARK_INCLUDE_DIRS})
 
-set(PoutreGeodesyBenchSRC
+set(PoutreCFBenchSRC
         ${subdirsource}/main.hpp
         ${subdirsource}/main.cpp
-        ${subdirsource}/geodesy.cpp
+        ${subdirsource}/connected_filter.cpp
 )
 
-add_executable(poutre_geodesy_bench ${PoutreGeodesyBenchSRC})
+add_executable(poutre_connected_filter_bench ${PoutreCFBenchSRC})
 add_definitions(-DDATA_DIR=\"${CMAKE_SOURCE_DIR}/utilities/images\")
 
-set_target_properties(poutre_geodesy_bench PROPERTIES
+set_target_properties(poutre_connected_filter_bench PROPERTIES
         FOLDER "Benchmarks/")
 
 IF (WIN32)
-    target_link_libraries(poutre_geodesy_bench
+    target_link_libraries(poutre_connected_filter_bench
             PUBLIC benchmark
             PUBLIC benchmark_main
             PUBLIC shlwapi.lib
@@ -34,10 +34,10 @@ IF (WIN32)
             PUBLIC poutre_pixel_processing::poutre_pixel_processing
             PUBLIC poutre_structuring_element::poutre_structuring_element
             PUBLIC poutre_io::poutre_io
-            PUBLIC poutre_geodesy::poutre_geodesy
+            PUBLIC poutre_connected_filter::poutre_connected_filter
     )
 ELSE ()
-    target_link_libraries(poutre_geodesy_bench
+    target_link_libraries(poutre_connected_filter_bench
             PUBLIC benchmark
             PUBLIC benchmark_main
             PRIVATE poutre2::poutre2_warnings
@@ -47,6 +47,6 @@ ELSE ()
             PUBLIC poutre_pixel_processing::poutre_pixel_processing
             PUBLIC poutre_structuring_element::poutre_structuring_element
             PUBLIC poutre_io::poutre_io
-            PUBLIC poutre_geodesy::poutre_geodesy
+            PUBLIC poutre_connected_filter::poutre_connected_filter
     )
 ENDIF ()

@@ -6,7 +6,7 @@
  * The full license is in the file LICENSE, distributed with this software. *
  ****************************************************************************/
 
-#include <poutre/geodesy/attribute.hpp>
+#include <poutre/connected_filter/attribute.hpp>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
@@ -20,7 +20,7 @@
 #include <memory>
 #include <string>
 
-TEST_CASE("area opening 2D SESquare2D", "[geodesy]")
+TEST_CASE("area opening 2D SESquare2D", "[connected_filter]")
 {
   const auto img = poutre::ImageFromString(
   "Scalar GINT64 2 5 10 \
@@ -34,7 +34,7 @@ TEST_CASE("area opening 2D SESquare2D", "[geodesy]")
   REQUIRE(img_out.get() != nullptr);
 
   constexpr auto constant = static_cast<poutre::pINT64>(4);
-  poutre::geo::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
+  poutre::cf::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
 
   const std::string expected =
     "Scalar GINT64 2 5 10 \
@@ -48,7 +48,7 @@ TEST_CASE("area opening 2D SESquare2D", "[geodesy]")
 }
 
 
-TEST_CASE("area opening 2D SECross2D", "[geodesy]")
+TEST_CASE("area opening 2D SECross2D", "[connected_filter]")
 {
   const auto img = poutre::ImageFromString(
   "Scalar GINT64 2 5 10 \
@@ -62,7 +62,7 @@ TEST_CASE("area opening 2D SECross2D", "[geodesy]")
   REQUIRE(img_out.get() != nullptr);
 
   constexpr auto constant = static_cast<poutre::pINT64>(4);
-  poutre::geo::area_opening(*img,poutre::se::Common_NL_SE::SECross2D,constant, *img_out);
+  poutre::cf::area_opening(*img,poutre::se::Common_NL_SE::SECross2D,constant, *img_out);
 
   const std::string expected =
     "Scalar GINT64 2 5 10 \
@@ -76,7 +76,7 @@ TEST_CASE("area opening 2D SECross2D", "[geodesy]")
 }
 
 
-TEST_CASE("area opening 2D g8 SESquare2D", "[geodesy]")
+TEST_CASE("area opening 2D g8 SESquare2D", "[connected_filter]")
 {
   const auto img = poutre::ImageFromString(
   "Scalar GUINT8 2 5 10 \
@@ -90,7 +90,7 @@ TEST_CASE("area opening 2D g8 SESquare2D", "[geodesy]")
   REQUIRE(img_out.get() != nullptr);
 
   constexpr auto constant = static_cast<poutre::pINT64>(3);
-  poutre::geo::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
+  poutre::cf::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
 
   const std::string expected =
     "Scalar GUINT8 2 5 10 \
@@ -105,7 +105,7 @@ TEST_CASE("area opening 2D g8 SESquare2D", "[geodesy]")
 }
 
 
-TEST_CASE("area opening 2D bin SESquare2D", "[geodesy]")
+TEST_CASE("area opening 2D bin SESquare2D", "[connected_filter]")
 {
   const auto img = poutre::ImageFromString(
   "Scalar GUINT8 2 5 10 \
@@ -119,7 +119,7 @@ TEST_CASE("area opening 2D bin SESquare2D", "[geodesy]")
   REQUIRE(img_out.get() != nullptr);
 
   constexpr auto constant = static_cast<poutre::pINT64>(4);
-  poutre::geo::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
+  poutre::cf::area_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
 
   const std::string expected =
     "Scalar GUINT8 2 5 10 \
@@ -132,7 +132,7 @@ TEST_CASE("area opening 2D bin SESquare2D", "[geodesy]")
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
 
-TEST_CASE("area opening 2D bin SECross2D", "[geodesy]")
+TEST_CASE("area opening 2D bin SECross2D", "[connected_filter]")
 {
   const auto img = poutre::ImageFromString(
   "Scalar GUINT8 2 5 10 \
@@ -146,7 +146,7 @@ TEST_CASE("area opening 2D bin SECross2D", "[geodesy]")
   REQUIRE(img_out.get() != nullptr);
 
   constexpr auto constant = static_cast<poutre::pINT64>(4);
-  poutre::geo::area_opening(*img,poutre::se::Common_NL_SE::SECross2D,constant, *img_out);
+  poutre::cf::area_opening(*img,poutre::se::Common_NL_SE::SECross2D,constant, *img_out);
 
   const std::string expected =
     "Scalar GUINT8 2 5 10 \

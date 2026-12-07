@@ -6,8 +6,8 @@
  * The full license is in the file LICENSE, distributed with this software. *
  ****************************************************************************/
 
-#ifndef INCLUDE_POUTRE_GEODESY_DETAILS_LEVELING_T
-#define INCLUDE_POUTRE_GEODESY_DETAILS_LEVELING_T
+#ifndef INCLUDE_POUTRE_CF_DETAILS_LEVELING_T
+#define INCLUDE_POUTRE_CF_DETAILS_LEVELING_T
 
 #include <poutre/base/config.hpp>
 #include <poutre/base/details/data_structures/array_view.hpp>
@@ -17,9 +17,9 @@
 #include <poutre/structuring_element/details/neighbor_list_static_se_t.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
-namespace poutre::geo::details {
+namespace poutre::cf::details {
 /**
- * @addtogroup poutre_geodesy_group
+ * @addtogroup poutre_connected_filter_group
  *@{
  */
 
@@ -456,8 +456,8 @@ void t_high_leveling(const poutre::details::image_t< Tref, Rank > &i_ref,
   auto viewOut = view(o_img);
   return t_high_levelingDispatch(viewRef, viewMarker, nl_static, viewOut);
 }
-//! @} doxygroup: poutre_geo_group
+//! @} doxygroup: poutre_connected_filter_group
 }// namespace poutre::geo::details
 
 
-#endif /* INCLUDE_POUTRE_GEODESY_DETAILS_LEVELING_T */
+#endif /* INCLUDE_POUTRE_CF_DETAILS_LEVELING_T */

@@ -7,27 +7,27 @@
  ****************************************************************************/
 
 
-#ifndef INCLUDE_POUTRE_GEODESY_EXTREMA
-#define INCLUDE_POUTRE_GEODESY_EXTREMA
+#ifndef INCLUDE_POUTRE_CF_EXTREMA
+#define INCLUDE_POUTRE_CF_EXTREMA
 
 #include <poutre/base/config.hpp>
 #include <poutre/base/image_interface.hpp>
 #include <poutre/base/types.hpp>//for ScalarTypeVariant
-#include <poutre/geodesy/geodesy.hpp>
+#include <poutre/connected_filter/connected_filter.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
-namespace poutre::geo {
+namespace poutre::cf {
 /**
- * @addtogroup poutre_geodesy_group
+ * @addtogroup poutre_connected_filter_group
  *@{
  */
 
 //! The h-minima transformation suppresses all minima whose depth is greater than a given threshold pvalue.
-GEO_API void h_minima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
+CF_API void h_minima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
                       IInterface &o_img);
 
 //! The h-maxima transformation suppresses all maxima whose depth is greater than a given threshold pvalue.
-GEO_API void h_maxima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
+CF_API void h_maxima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
                       IInterface &o_img);
 
 /*!@brief TopHat White with contrast criteria
@@ -35,7 +35,7 @@ GEO_API void h_maxima(const IInterface &i_img, const ScalarTypeVariant &pvalue, 
  * ABS(imin - the h-maxima transformation).
  * @endcode
  */
-GEO_API void h_convex(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
+CF_API void h_convex(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
                       IInterface &o_img);
 
 /*!@brief TopHat Black with contrast criteria
@@ -43,7 +43,7 @@ GEO_API void h_convex(const IInterface &i_img, const ScalarTypeVariant &pvalue, 
  * ABS(the h-minima transformation - imin).
  * @endcode
  */
-GEO_API void h_concave(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
+CF_API void h_concave(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
                        IInterface &o_img);
 
 /*!@brief Pseudo dynamic opening
@@ -51,7 +51,7 @@ GEO_API void h_concave(const IInterface &i_img, const ScalarTypeVariant &pvalue,
  * The pseudo-dynamic opening transform suppresses all maxima whose depth is under a given threshold level pvalue
  * similar to H-maxima transformation but the remaining maxima don't lose their dynamic.
  */
-GEO_API void dynamic_pseudo_opening(const IInterface &i_img, const ScalarTypeVariant &pvalue,
+CF_API void dynamic_pseudo_opening(const IInterface &i_img, const ScalarTypeVariant &pvalue,
                                     se::Common_NL_SE nl_static, IInterface &o_img);
 
 /*!@brief Pseudo dynamic closing
@@ -59,10 +59,10 @@ GEO_API void dynamic_pseudo_opening(const IInterface &i_img, const ScalarTypeVar
  * The pseudo-dynamic closing transform suppresses all minima whose depth is under a given threshold level pvalue
  * similar to H-maxima transformation but the remaining maxima don't lose their dynamic.
  */
-GEO_API void dynamic_pseudo_closing(const IInterface &i_img, const ScalarTypeVariant &pvalue,
+CF_API void dynamic_pseudo_closing(const IInterface &i_img, const ScalarTypeVariant &pvalue,
                                     se::Common_NL_SE nl_static, IInterface &o_img);
 
-//! @} doxygroup: poutre_geodesy_group
+//! @} doxygroup: poutre_connected_filter_group
 }// namespace poutre::geo
 
 

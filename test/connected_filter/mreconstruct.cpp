@@ -13,12 +13,12 @@
 #include <poutre/base/image_interface.hpp>
 #include <poutre/pixel_processing/copy_convert.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
-#include <poutre/geodesy/mreconstruct.hpp>
+#include <poutre/connected_filter/mreconstruct.hpp>
 
 #include <memory>
 #include <string>
 
-TEST_CASE("reconstruct dilate 2D SESquare2D", "[geodesy]")
+TEST_CASE("reconstruct dilate 2D SESquare2D", "[connected_filter]")
 {
   using PtrInterface = std::unique_ptr<poutre::IInterface>;
   const auto img_marker = poutre::ImageFromString(
@@ -42,7 +42,7 @@ TEST_CASE("reconstruct dilate 2D SESquare2D", "[geodesy]")
   PtrInterface img_out = poutre::CloneGeometry(*img_marker);
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::dilate,*img_marker,*img_mask, poutre::se::Common_NL_SE::SESquare2D, *img_out);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::dilate,*img_marker,*img_mask, poutre::se::Common_NL_SE::SESquare2D, *img_out);
   const std::string expected =
     "Scalar GINT64 2 6 5 \
 0 0 0 0 0 \
@@ -56,7 +56,7 @@ TEST_CASE("reconstruct dilate 2D SESquare2D", "[geodesy]")
 }
 
 
-TEST_CASE("reconstruct dilate 2D SECross2D", "[geodesy]")
+TEST_CASE("reconstruct dilate 2D SECross2D", "[connected_filter]")
 {
   using PtrInterface = std::unique_ptr<poutre::IInterface>;
   const auto img_marker = poutre::ImageFromString(
@@ -81,7 +81,7 @@ TEST_CASE("reconstruct dilate 2D SECross2D", "[geodesy]")
   PtrInterface img_out = poutre::Clone(*img_marker);
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::dilate,*img_marker,*img_mask, poutre::se::Common_NL_SE::SECross2D, *img_out);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::dilate,*img_marker,*img_mask, poutre::se::Common_NL_SE::SECross2D, *img_out);
   const std::string expected =
     "Scalar GUINT8 2 6 5 \
 0 0 0 0 0 \
@@ -94,7 +94,7 @@ TEST_CASE("reconstruct dilate 2D SECross2D", "[geodesy]")
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
 
-TEST_CASE("reconstruct erode 2D SESquare2D", "[geodesy]")
+TEST_CASE("reconstruct erode 2D SESquare2D", "[connected_filter]")
 {
   using PtrInterface = std::unique_ptr<poutre::IInterface>;
   const auto img_marker = poutre::ImageFromString(
@@ -118,7 +118,7 @@ TEST_CASE("reconstruct erode 2D SESquare2D", "[geodesy]")
   PtrInterface img_out = poutre::CloneGeometry(*img_marker);
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::erode,*img_marker,*img_mask, poutre::se::Common_NL_SE::SESquare2D, *img_out);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::erode,*img_marker,*img_mask, poutre::se::Common_NL_SE::SESquare2D, *img_out);
   const std::string expected =
     "Scalar GINT64 2 6 5 \
 10 10 10 10 10 \
@@ -131,7 +131,7 @@ TEST_CASE("reconstruct erode 2D SESquare2D", "[geodesy]")
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
 
-TEST_CASE("reconstruct erode 2D SECross2D", "[geodesy]")
+TEST_CASE("reconstruct erode 2D SECross2D", "[connected_filter]")
 {
   using PtrInterface = std::unique_ptr<poutre::IInterface>;
   const auto img_marker = poutre::ImageFromString(
@@ -155,7 +155,7 @@ TEST_CASE("reconstruct erode 2D SECross2D", "[geodesy]")
   PtrInterface img_out = poutre::Clone(*img_marker);
   REQUIRE(img_out.get() != nullptr);
 
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::erode,*img_marker,*img_mask, poutre::se::Common_NL_SE::SECross2D, *img_out);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::erode,*img_marker,*img_mask, poutre::se::Common_NL_SE::SECross2D, *img_out);
   const std::string expected =
     "Scalar GINT64 2 6 5 \
 10 10 10 10 10 \

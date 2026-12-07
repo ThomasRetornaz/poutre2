@@ -6,8 +6,8 @@
  * The full license is in the file LICENSE, distributed with this software. *
  ****************************************************************************/
 
-#ifndef INCLUDE_POUTRE_GEODESY_DETAILS_MRECONSTRUCT_T
-#define INCLUDE_POUTRE_GEODESY_DETAILS_MRECONSTRUCT_T
+#ifndef INCLUDE_POUTRE_CF_DETAILS_MRECONSTRUCT_T
+#define INCLUDE_POUTRE_CF_DETAILS_MRECONSTRUCT_T
 
 #include <algorithm>
 #include <deque>
@@ -15,16 +15,16 @@
 #include <numeric>
 #include <poutre/base/config.hpp>
 #include <poutre/base/details/data_structures/array_view.hpp>
-#include <poutre/geodesy/mreconstruct.hpp>
+#include <poutre/connected_filter/mreconstruct.hpp>
 #include <poutre/low_level_morpho/details/ero_dil_static_se_t.hpp>
 #include <poutre/pixel_processing/details/arith_op_t.hpp>
 #include <poutre/structuring_element/details/neighbor_list_static_se_t.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 #include <queue>
 
-namespace poutre::geo::details {
+namespace poutre::cf::details {
 /**
- * @addtogroup poutre_geodesy_group
+ * @addtogroup poutre_connected_filter_group
  *@{
  */
 
@@ -387,7 +387,7 @@ template< poutre::se::Common_NL_SE nl_static,
           template< typename, ptrdiff_t > class ViewMarker,
           template< typename, ptrdiff_t > class ViewMask,
           template< typename, ptrdiff_t > class ViewOut >
-void t_ReconstructionDispatchRectType(poutre::geo::reconstruction_type rect_type,
+void t_ReconstructionDispatchRectType(poutre::cf::reconstruction_type rect_type,
                                       const ViewMarker< const Tmarker, Rank > &i_vmarker,
                                       const ViewMask< const Tmask, Rank > &i_vmask,
                                       ViewOut< Tout, Rank > &o_vout)
@@ -424,7 +424,7 @@ template< typename Tmarker,
           template< typename, ptrdiff_t > class ViewMarker,
           template< typename, ptrdiff_t > class ViewMask,
           template< typename, ptrdiff_t > class ViewOut >
-void t_ReconstructionDispatch(poutre::geo::reconstruction_type rect_type,
+void t_ReconstructionDispatch(poutre::cf::reconstruction_type rect_type,
                               const ViewMarker< const Tmarker, Rank > &i_vmarker,
                               const ViewMask< const Tmask, Rank > &i_vmask,
                               const poutre::se::Common_NL_SE nl_static,
@@ -519,8 +519,8 @@ void t_Reconstruct(reconstruction_type rect_type,
   return t_ReconstructionDispatch(rect_type, viewMarker, viewMask, nl_static, viewOut);
 }
 
-//! @} doxygroup: poutre_geo_group
-}// namespace poutre::geo::details
+//! @} doxygroup: poutre_connected_filter_group
+}// namespace poutre::cf::details
 
 
-#endif /* INCLUDE_POUTRE_GEODESY_DETAILS_MRECONSTRUCT_T */
+#endif /* INCLUDE_POUTRE_CF_DETAILS_MRECONSTRUCT_T */

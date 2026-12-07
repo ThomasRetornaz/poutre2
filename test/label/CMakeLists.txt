@@ -25,7 +25,7 @@ target_link_libraries(
         PUBLIC poutre_base::poutre_base
         PUBLIC poutre_pixel_processing::poutre_pixel_processing
         PUBLIC poutre_low_level_morpho::poutre_low_level_morpho
-        PUBLIC poutre_geodesy::poutre_geodesy
+        PUBLIC poutre_connected_filter::poutre_connected_filter
         PUBLIC poutre_label::poutre_label
 )
 

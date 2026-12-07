@@ -9,14 +9,14 @@
 #include <poutre/base/image_interface.hpp>
 #include <poutre/base/trace.hpp>
 #include <poutre/base/types.hpp>
-#include <poutre/geodesy/extrema.hpp>
-#include <poutre/geodesy/mreconstruct.hpp>
+#include <poutre/connected_filter/extrema.hpp>
+#include <poutre/connected_filter/mreconstruct.hpp>
 #include <poutre/pixel_processing/arith.hpp>
 #include <poutre/pixel_processing/compare.hpp>
 #include <poutre/pixel_processing/copy_convert.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
-namespace poutre::geo {
+namespace poutre::cf {
 
 void h_minima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static, IInterface &o_img)
 {
@@ -27,7 +27,7 @@ void h_minima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Comm
 
   auto img_tmp = poutre::CloneGeometry(i_img);// NOLINT
   poutre::ArithSaturatedAddConstant(i_img, pvalue, *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::erode, *img_tmp, i_img, nl_static, o_img);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::erode, *img_tmp, i_img, nl_static, o_img);
 }
 
 void h_maxima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static, IInterface &o_img)
@@ -39,7 +39,7 @@ void h_maxima(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Comm
 
   auto img_tmp = poutre::CloneGeometry(i_img);// NOLINT
   poutre::ArithSaturatedSubConstant(i_img, pvalue, *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::dilate, *img_tmp, i_img, nl_static, o_img);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::dilate, *img_tmp, i_img, nl_static, o_img);
 }
 
 void h_concave(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static, IInterface &o_img)
@@ -79,7 +79,7 @@ void dynamic_pseudo_opening(const IInterface &i_img, const ScalarTypeVariant &pv
   auto img_mask = poutre::CloneGeometry(i_img);// NOLINT
 
   poutre::ArithSaturatedSubConstant(i_img, pvalue, *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::dilate, *img_tmp, i_img, nl_static, *img_extrema);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::dilate, *img_tmp, i_img, nl_static, *img_extrema);
   // Create marker : look for remaining maxima, buggy for signed type ?
   poutre::CompareImage(
     *img_extrema, poutre::CompOpType::CompOpEqual, *img_tmp, i_img, get_lowest(i_img.GetPType()), *img_mask);
@@ -90,7 +90,7 @@ void dynamic_pseudo_opening(const IInterface &i_img, const ScalarTypeVariant &pv
                        *img_mask,
                        get_lowest(i_img.GetPType()),
                        *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::dilate, *img_tmp, i_img, nl_static, o_img);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::dilate, *img_tmp, i_img, nl_static, o_img);
 }
 
 void dynamic_pseudo_closing(const IInterface &i_img, const ScalarTypeVariant &pvalue, se::Common_NL_SE nl_static,
@@ -106,7 +106,7 @@ void dynamic_pseudo_closing(const IInterface &i_img, const ScalarTypeVariant &pv
   auto img_mask = poutre::CloneGeometry(i_img);// NOLINT
 
   poutre::ArithSaturatedAddConstant(i_img, pvalue, *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::erode, *img_tmp, i_img, nl_static, *img_extrema);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::erode, *img_tmp, i_img, nl_static, *img_extrema);
   // Create marker : look for remaining maxima, buggy for signed type ?
 
   poutre::CompareImage(
@@ -118,6 +118,6 @@ void dynamic_pseudo_closing(const IInterface &i_img, const ScalarTypeVariant &pv
                        *img_mask,
                        get_highest(i_img.GetPType()),
                        *img_tmp);
-  poutre::geo::Reconstruction(poutre::geo::reconstruction_type::erode, *img_tmp, i_img, nl_static, o_img);
+  poutre::cf::Reconstruction(poutre::cf::reconstruction_type::erode, *img_tmp, i_img, nl_static, o_img);
 }
 }// namespace poutre::geo

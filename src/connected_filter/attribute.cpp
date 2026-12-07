@@ -12,11 +12,11 @@
 #include <poutre/base/trace.hpp>
 #include <poutre/base/types.hpp>
 #include <poutre/base/types_traits.hpp>
-#include <poutre/geodesy/attribute.hpp>
-#include <poutre/geodesy/details/attribute_t.hpp>
+#include <poutre/connected_filter/attribute.hpp>
+#include <poutre/connected_filter/details/attribute_t.hpp>
 #include <poutre/structuring_element/se_types_and_tags.hpp>
 
-namespace poutre::geo {
+namespace poutre::cf {
 
 template< std::ptrdiff_t NumDims, poutre::PType P >
 void AreaOpeningImageDispatch(const poutre::IInterface &i_ref,
@@ -36,10 +36,10 @@ void AreaOpeningImageDispatch(const poutre::IInterface &i_ref,
     POUTRE_RUNTIME_ERROR("AreaOpeningImageDispatch o_img downcast fail");
   }
 
-  poutre::geo::details::t_area_opening(*i_ref_t, nl_static, lambda_threshold, *imgout_t);
+  poutre::cf::details::t_area_opening(*i_ref_t, nl_static, lambda_threshold, *imgout_t);
 }
 
-GEO_API void area_opening(const IInterface &i_ref,
+CF_API void area_opening(const IInterface &i_ref,
                           se::Common_NL_SE nl_static,
                           size_t lambda_threshold,
                           IInterface &o_img)
