@@ -14,6 +14,7 @@ set(PoutreCFBenchSRC
         ${subdirsource}/main.hpp
         ${subdirsource}/main.cpp
         ${subdirsource}/connected_filter.cpp
+        ${subdirsource}/attribute.cpp
 )
 
 add_executable(poutre_connected_filter_bench ${PoutreCFBenchSRC})
