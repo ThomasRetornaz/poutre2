@@ -7,7 +7,7 @@
 ############################################################################
 
 # find python interpreter and numpy
-find_package(Python COMPONENTS Development.Module NumPy REQUIRED)
+find_package(Python 3 COMPONENTS Development.Module NumPy REQUIRED)
 CPMAddPackage(
         NAME nanobind
         GITHUB_REPOSITORY wjakob/nanobind

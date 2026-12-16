@@ -37,7 +37,7 @@ function(poutre2_setup_dependencies)
                 GITHUB_REPOSITORY google/benchmark
 
                 # VERSION ${ogs.minimum_version.gtest}
-                GIT_TAG v1.9.5
+                GIT_TAG v1.10.0
 
                 OPTIONS "BENCHMARK_ENABLE_GTEST_TESTS OFF" "BENCHMARK_ENABLE_TESTING OFF"
 
