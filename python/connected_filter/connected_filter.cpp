@@ -33,6 +33,7 @@ void init_connected_filter(nb::module_ &mod)
   mod.def("leveling", &poutre::cf::leveling);
 
   mod.def("area_opening", &poutre::cf::area_opening);
+  mod.def("volume_opening", &poutre::cf::volume_opening);
 }
 
 // NOLINTEND

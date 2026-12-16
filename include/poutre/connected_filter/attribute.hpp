@@ -29,6 +29,17 @@ CF_API void area_opening(const IInterface &i_ref,
                           size_t lambda_threshold,
                           IInterface &o_img);
 
+/*!@brief Volume Opening
+* Calculates the integral mass of a component.
+* Volume is the product of the component's spatial area and its grayscale contrast relative to its parent.
+* These operation removes dome with volume smaller than a specified threshold λ
+* @warning 2D only
+*/
+CF_API void volume_opening(const IInterface &i_ref,
+                          se::Common_NL_SE nl_static,
+                          size_t lambda_threshold,
+                          IInterface &o_img);
+
 //! @} doxygroup: poutre_connected_filter_group
 }
 #endif// POUTRE2_ATTRIBUTE_HPP

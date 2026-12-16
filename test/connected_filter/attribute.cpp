@@ -158,3 +158,31 @@ TEST_CASE("area opening 2D bin SECross2D", "[connected_filter]")
   const auto img_str = poutre::ImageToString(*img_out);
   REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
 }
+
+// Volume
+TEST_CASE("volume opening 2D SESquare2D", "[connected_filter]")
+{
+  const auto img = poutre::ImageFromString(
+  "Scalar GINT64 2 5 10 \
+4 4 3 3 3 3 3 3 4 4  \
+4 3 3 3 3 3 3 3 4 3 \
+3 3 3 3 3 3 4 4 3 3 \
+3 3 3 3 3 3 3 4 3 3 \
+3 3 3 3 3 3 3 3 3 3");
+
+  auto img_out = poutre::CloneGeometry(*img); // NOLINT
+  REQUIRE(img_out.get() != nullptr);
+
+  constexpr auto constant = static_cast<poutre::pINT64>(5);
+  poutre::cf::volume_opening(*img,poutre::se::Common_NL_SE::SESquare2D,constant, *img_out);
+
+  const std::string expected =
+    "Scalar GINT64 2 5 10 \
+3 3 3 3 3 3 3 3 4 4 \
+3 3 3 3 3 3 3 3 4 3 \
+3 3 3 3 3 3 4 4 3 3 \
+3 3 3 3 3 3 3 4 3 3 \
+3 3 3 3 3 3 3 3 3 3";
+  const auto img_str = poutre::ImageToString(*img_out);
+  REQUIRE_THAT(img_str, Catch::Matchers::Equals(expected));
+}
